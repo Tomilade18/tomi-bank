@@ -1,0 +1,80 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  COMPLIANCE
+  ADMIN
+}
+
+
+model User {
+
+  id       String 
+  email    String 
+  phone    String
+  name     String
+  passwordHash String
+  pinHash  String
+  pinFailedAttempts Int
+  pinLockedUntil DateTime
+  role  Role
+  emailVerifiedAt  DateTime
+  phoneVerifiedAt  DateTime
+  createdAt    DateTime
+  updateAt DateTime
+
+
+}
+
+
+model RefreshToken {
+  id          String
+  userId      String
+  familyId    String
+  tokenHash   String
+  used        Boolean
+  revoked     Boolean
+  expiresAt   DateTime
+  userAgent   String
+  ip          String
+  createAt    DateTime
+}
+
+
+
+
+model Account {
+  id           String
+  userId       String
+  accountNumber String
+  kind         AccountKind
+  currency     String
+  balance      BigInt
+  status       AccountStatus
+  createAt     Datetime
+}
+
+model Transaction {
+  id          String
+  reference   String
+  type        TxnType
+  amount      BigInt
+  currency    String
+  status      TxnStatus
+  narration   String
+}
+
+
